@@ -39,9 +39,9 @@
 .ouv .fond img{bottom:-5.2%}
 .ouv .garep img{left:-3.53%;top:auto;bottom:12.98%;width:99.55%}
 /* le râtelier : la photo et sa neige, les skis en calques */
-.rats{position:absolute;inset:0;background:linear-gradient(rgba(234,240,249,0) 58%,#eaf0f9 74%);will-change:transform}
+.rats{position:absolute;inset:0 -24%;background:linear-gradient(rgba(234,240,249,0) 58%,#eaf0f9 74%);will-change:transform}
 .rat{position:absolute;left:50%;bottom:0;width:min(100cqw,165cqh);aspect-ratio:2400/900;transform:translateX(-50%)}
-.rat .sol,.rat .omb{left:0;top:0;width:100%;height:100%}
+.rat .sol,.rat .omb,.rat .chev{left:0;top:0;width:100%;height:100%}
 .rat .sk{left:var(--l);top:var(--t);width:var(--w);height:var(--h);transform-origin:50% 97%;will-change:transform}
 .monde:after{content:"";position:absolute;left:0;right:0;bottom:0;height:15%;background:linear-gradient(rgba(242,244,252,0),var(--neige))}
 .ouv .monde:after{height:5%}
@@ -217,8 +217,8 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#fff6cf}
  .ouv .toile{aspect-ratio:auto;left:0;bottom:0;width:100%;height:100%;transform:none}
  .ouv .fond{inset:auto;left:50%;bottom:calc(var(--rb) + var(--rw)*.604 - var(--fw)*.335);width:var(--fw);height:0}
  .ouv .fond img{left:-54%;bottom:0;width:100%}
- .ouv .garep{inset:auto;left:50%;bottom:calc(var(--rb) + var(--rw)*.473);width:calc(var(--rw)*.914);height:0}
- .ouv .garep img{left:-57%;top:auto;bottom:0;width:100%}
+ .ouv .garep{inset:auto;left:50%;bottom:calc(var(--rb) + var(--rw)*.473);width:calc(var(--rw)*1.0696);height:0}
+ .ouv .garep img{left:-63.250%;top:auto;bottom:0;width:100%}
  .rat{width:var(--rw);aspect-ratio:1200/900;bottom:var(--rb);left:calc(50% + 14px)}
  .rat .sk{left:var(--lm);top:var(--tm);width:var(--wm);height:var(--hm)}
  .rat .sk-c,.rat .sk-d{display:none}
@@ -226,6 +226,8 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#fff6cf}
  .habit{aspect-ratio:880/1905;width:max(105cqw,48.500cqh)}
  .tapis{display:block;position:absolute;left:18%;right:18%;bottom:0;height:20%;background:linear-gradient(rgba(255,255,255,.95),rgba(190,220,255,.25));clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);opacity:0}
 }
+@media(max-width:600px) and (max-height:760px){.ouv .in p{font-size:15.500px;line-height:1.4}}
+@media(min-width:901px) and (max-height:800px){.ouv .toile{bottom:18.500%}}
 @media(max-width:380px){.top nav{gap:20px}.tableau p b{font-size:16px}}
 
 /* bouton collé (téléphone) : il cède la place quand un autre bouton jaune passe dessous */

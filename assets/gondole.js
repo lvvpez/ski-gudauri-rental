@@ -51,7 +51,7 @@
     function taille() {
       W = ouv.clientWidth; H = ouv.clientHeight; mob = W <= 900; var s = h1.style.transform; h1.style.transform = 'none'; var a = h1.getBoundingClientRect(), b = ouv.getBoundingClientRect(), q = document.createRange(); q.selectNodeContents(h1); var z = q.getBoundingClientRect(); h1.style.transform = s;
       tw = z.width; th = a.height; tl = a.left - b.left; tt = a.top - b.top; g = toile(cv);
-      var rx = rat.offsetLeft - rat.offsetWidth / 2, ry = rat.offsetTop; vis = sk.filter(function (s) { return s.e.offsetWidth; }); vis.forEach(function (s) { s.x = rx + s.e.offsetLeft + s.e.offsetWidth / 2; s.y = ry + s.e.offsetTop; s.h = s.e.offsetHeight; s.w = s.e.offsetWidth; });
+      var rx = rats.offsetLeft + rat.offsetLeft - rat.offsetWidth / 2, ry = rat.offsetTop; vis = sk.filter(function (s) { return s.e.offsetWidth; }); vis.forEach(function (s) { s.x = rx + s.e.offsetLeft + s.e.offsetWidth / 2; s.y = ry + s.e.offsetTop; s.h = s.e.offsetHeight; s.w = s.e.offsetWidth; });
     }
     taille(); addEventListener('resize', taille); if (document.fonts && document.fonts.ready) document.fonts.ready.then(taille);
     for (var i = 0; i < (innerWidth < 700 ? 46 : 110); i++) N.push({ x: Math.random(), y: Math.random(), z: .3 + Math.random() * .7, p: Math.random() * 6.3 });
