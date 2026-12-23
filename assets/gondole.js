@@ -46,16 +46,22 @@
   /* ---------- l'ouverture : dans la cabine, elle s'arrête, les portes s'ouvrent, on sort ---------- */
   var ouv = $('.ouv');
   if (ouv) (function () {
-    var glisse = $('.glisse', ouv), fond = $('.fond', ouv), gare = $('.garep', ouv), h1 = $('h1', ouv), txt = $('.in p', ouv), btn = $('.btn', ouv), cab = $('.cab', ouv), hab = $('.habit', ouv), pg = $('.pg', ouv), pd = $('.pd', ouv), po = $$('.po', ouv), lum = $('.lum', ouv), tapis = $('.tapis', ouv), cv = $('.poudre', ouv), g;
+    var glisse = $('.glisse', ouv), fond = $('.fond', ouv), gare = $('.garep', ouv), h1 = $('h1', ouv), txt = $('.in p', ouv), btn = $('.btn', ouv), cab = $('.cab', ouv), hab = $('.habit', ouv), pg = $('.pg', ouv), pd = $('.pd', ouv), po = $$('.po', ouv), lum = $('.lum', ouv), tapis = $('.tapis', ouv), cv = $('.poudre', ouv), rats = $('.rats', ouv), rat = $('.rat', ouv), omb = $('.omb', ouv), sk = $$('.sk', ouv).map(function (e) { return { e: e, a: 0, v: 0, pose: 0 }; }), vis = [], F = [], g;
     var W, H, mob, tw, th, tl, tt, t0 = 0, saut = 0, fini = false, N = [];
     function taille() {
       W = ouv.clientWidth; H = ouv.clientHeight; mob = W <= 900; var s = h1.style.transform; h1.style.transform = 'none'; var a = h1.getBoundingClientRect(), b = ouv.getBoundingClientRect(), q = document.createRange(); q.selectNodeContents(h1); var z = q.getBoundingClientRect(); h1.style.transform = s;
       tw = z.width; th = a.height; tl = a.left - b.left; tt = a.top - b.top; g = toile(cv);
+      var rx = rat.offsetLeft - rat.offsetWidth / 2, ry = rat.offsetTop; vis = sk.filter(function (s) { return s.e.offsetWidth; }); vis.forEach(function (s) { s.x = rx + s.e.offsetLeft + s.e.offsetWidth / 2; s.y = ry + s.e.offsetTop; s.h = s.e.offsetHeight; s.w = s.e.offsetWidth; });
     }
     taille(); addEventListener('resize', taille); if (document.fonts && document.fonts.ready) document.fonts.ready.then(taille);
     for (var i = 0; i < (innerWidth < 700 ? 46 : 110); i++) N.push({ x: Math.random(), y: Math.random(), z: .3 + Math.random() * .7, p: Math.random() * 6.3 });
     if (scrollY > innerHeight * .6) saut = 9;
-    ouv.addEventListener('pointerdown', function () { if (!fini && t0) saut += .55; });
+    ouv.addEventListener('pointerdown', function (ev) {
+      if (!t0) return; if (!fini) { saut += .55; return; }
+      var x = ev.clientX - ouv.getBoundingClientRect().left, s = vis.slice().sort(function (a, b) { return Math.abs(a.x - x) - Math.abs(b.x - x); })[0]; if (s) { s.v += (x < s.x ? 1 : -1) * 46; neige(s, 12); }
+    });
+    /* un peu de neige tombe du ski et saute à son pied */
+    function neige(s, n) { for (var i = 0; i < n; i++) { var pied = i % 3; F.push(pied ? { x: s.x + (Math.random() - .5) * s.w * .7, y: s.y + s.h * .955, u: (Math.random() - .5) * 170, v: -50 - Math.random() * 120, r: 1 + Math.random() * 2.4, l: 1 } : { x: s.x + (Math.random() - .2) * s.w * .6, y: s.y + s.h * (.05 + Math.random() * .35), u: (Math.random() - .5) * 26, v: 10, r: .9 + Math.random() * 1.7, l: 1.2 }); } }
     var ralenti = function (t, d) { return Math.exp(-d * t); };
     scene(ouv, function (now, dt) {
       var t = (t0 ? (now - t0) / 1000 : 0) + saut, arr = 1 - Math.pow(1 - lim(t / 1.3, 0, 1), 2.6), j = Math.max(0, t - 1.18);
@@ -66,6 +72,14 @@
       glisse.style.transform = P(-(1 - arr) * W * .15, -(1 - e) * H * .045) + ' scale(' + (.95 + .05 * e).toFixed(4) + ')';
       fond.style.transform = P((1 - arr) * W * .09 - mx * 9 - vie * 5, -my * 5 + sc * H * .14);
       gare.style.transform = P(-mx * 20 * e, -my * 7 * e + sc * H * .05);
+      /* le râtelier est au premier plan ; les skis glissent, se calent, puis plus rien ne bouge */
+      rats.style.transform = P(-(1 - arr) * W * .20 - mx * 26 * e, (1 - e) * H * .05 - my * 8 * e);
+      var cale = 0; vis.forEach(function (s, k) {
+        var u = lim((t - 2.2 - k * (vis.length > 3 ? .26 : .36)) / .66, 0, 1), v = 1 - Math.pow(1 - u, 2.6), q = 1 - v, c = k % 2 ? 1 : -1; cale += v;
+        if (u >= .94 && !s.pose) { s.pose = 1; s.v += c * 44; neige(s, 20); }
+        for (var i = 0; i < 2; i++) { s.v += (-230 * s.a - 9.5 * s.v) * dt / 2; s.a += s.v * dt / 2; } if (Math.abs(s.a) + Math.abs(s.v) < .01) s.a = s.v = 0;
+        s.e.style.transform = P(q * W * .10 * c, q * H * .74) + ' rotate(' + (q * 15 * c + s.a).toFixed(3) + 'deg) scale(' + (1 + .34 * q).toFixed(4) + ')';
+      }); omb.style.opacity = vis.length ? (cale / vis.length).toFixed(3) : 1;
       /* le titre est dehors : lu à travers la vitre, il grandit quand on sort */
       var s0 = lim((mob ? .60 : .335) * W / tw, .3, 1), s = s0 + (1 - s0) * e, x0 = W / 2 - tw * s0 / 2, y0 = H * (mob ? .335 : .345) - th * s0 / 2;
       h1.style.transform = P((x0 - tl) * (1 - e) - mx * 7 * e, (y0 - tt) * (1 - e) - my * 4 * e - sc * H * .06) + ' scale(' + s.toFixed(4) + ')'; h1.style.opacity = pas(.02, .45, t).toFixed(3);
@@ -79,13 +93,14 @@
         lum.style.opacity = (.46 * o * (1 - pas(.35, .95, e))).toFixed(3); tapis.style.opacity = (.75 * o).toFixed(3);
       } else if (!fini) { fini = true; cab.classList.add('dehors'); lum.style.opacity = 0; }
       /* neige soufflée au ras du sol */
-      g.clearRect(0, 0, W, H); var f = pas(.3, 1, e); if (f > 0 && sc < 1) {
+      g.clearRect(0, 0, W, H); if (F.length) { g.fillStyle = '#fff'; F = F.filter(function (n) { n.l -= dt * 1.25; n.v += 420 * dt; n.x += n.u * dt; n.y += n.v * dt; if (n.l <= 0) return false; g.globalAlpha = Math.min(1, n.l * 1.6) * .95; g.beginPath(); g.arc(n.x, n.y, n.r, 0, 6.3); g.fill(); return true; }); g.globalAlpha = 1; }
+      var f = pas(.3, 1, e) * .55; if (f > 0 && sc < 1) {
         g.fillStyle = '#fff'; var raf = .5 + .5 * Math.sin(t * .5) * Math.sin(t * .23 + 1);
         N.forEach(function (n) { n.x -= dt * (.035 + .10 * raf * n.z) * (1 + n.z); n.y += dt * .018 * n.z; if (n.x < -.02) { n.x = 1.02; n.y = Math.random(); } if (n.y > 1) n.y = 0; var y = n.y * n.y; g.globalAlpha = f * n.z * (.25 + .6 * n.y) * .9; g.beginPath(); g.arc((n.x + mx * .012 * n.z) * W, (.30 + .70 * Math.sqrt(n.y) + Math.sin(t * .9 + n.p) * .008) * H, .8 + n.z * (mob ? 1.7 : 2.3), 0, 6.3); g.fill(); }); g.globalAlpha = 1;
       }
     });
     var part = function () { if (!t0) t0 = performance.now(); };
-    Promise.all($$('.monde img,.cadre-c,.pg,.pd', ouv).map(function (i) { return i.decode ? i.decode().catch(function () {}) : 0; })).then(part); setTimeout(part, 2500);
+    Promise.all($$('.monde img,.cadre-c,.pg,.pd', ouv).filter(function (i) { return i.getClientRects().length; }).map(function (i) { return i.decode ? i.decode().catch(function () {}) : 0; })).then(part); setTimeout(part, 2500);
   })();
 
   /* ---------- la descente : la cabine suit le doigt, chaque pylône affiche un prix ---------- */

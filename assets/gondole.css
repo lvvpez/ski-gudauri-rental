@@ -35,7 +35,16 @@
 .glisse,.fond,.garep{position:absolute;inset:0;will-change:transform}
 .fond img{left:-3.2%;bottom:-5.2%;width:109.4%;height:auto}
 .garep img{left:0;top:31.2%;width:107.8%;height:auto}
+.ouv .toile{bottom:23%}
+.ouv .fond img{bottom:-5.2%}
+.ouv .garep img{left:-3.53%;top:auto;bottom:12.98%;width:99.55%}
+/* le râtelier : la photo et sa neige, les skis en calques */
+.rats{position:absolute;inset:0;background:linear-gradient(rgba(234,240,249,0) 58%,#eaf0f9 74%);will-change:transform}
+.rat{position:absolute;left:50%;bottom:0;width:min(100cqw,165cqh);aspect-ratio:2400/900;transform:translateX(-50%)}
+.rat .sol,.rat .omb{left:0;top:0;width:100%;height:100%}
+.rat .sk{left:var(--l);top:var(--t);width:var(--w);height:var(--h);transform-origin:50% 97%;will-change:transform}
 .monde:after{content:"";position:absolute;left:0;right:0;bottom:0;height:15%;background:linear-gradient(rgba(242,244,252,0),var(--neige))}
+.ouv .monde:after{height:5%}
 .poudre{width:100%;height:100%;z-index:2}
 .ouv .in{padding-top:clamp(92px,11.800svh,116px)}
 .ouv h1,.ouv .in p{position:relative;z-index:1}
@@ -198,14 +207,21 @@ tbody tr{transition:background .2s}tbody tr:hover{background:#fff6cf}
  .list .p{--c:clamp(62px,17.500vw,92px);gap:7px}
  .loc .im{min-height:340px}
  .loc .toile{width:max(142cqw,166.300cqh)}
+ .ouv .toile{bottom:12%;left:32%}
+ .rat{width:min(108cqw,92cqh);bottom:92px}
 }
 @media(max-width:600px){
- .ouv .toile{bottom:0}
  .r-sol{--tw:1000px}
- .ouv .toile{aspect-ratio:860/1355;width:max(100cqw,0px);height:calc(100cqw*1.5756);bottom:0}
- .ouv .fond{inset:auto;left:50%;bottom:-3%;width:max(178cqw,84cqh);height:0}
+ .ouv h1{font-size:min(14.400vw,84px);max-width:none}
+ .monde{--rb:calc(max(22px,env(safe-area-inset-bottom)) + 52px);--rw:max(300px,min(133cqw,62cqh,(100cqh - 386px)*1.21));--fw:max(178cqw,84cqh)}
+ .ouv .toile{aspect-ratio:auto;left:0;bottom:0;width:100%;height:100%;transform:none}
+ .ouv .fond{inset:auto;left:50%;bottom:calc(var(--rb) + var(--rw)*.604 - var(--fw)*.335);width:var(--fw);height:0}
  .ouv .fond img{left:-54%;bottom:0;width:100%}
- .ouv .garep img{left:-7%;top:auto;bottom:-6.500%;width:134.900%}
+ .ouv .garep{inset:auto;left:50%;bottom:calc(var(--rb) + var(--rw)*.473);width:calc(var(--rw)*.914);height:0}
+ .ouv .garep img{left:-57%;top:auto;bottom:0;width:100%}
+ .rat{width:var(--rw);aspect-ratio:1200/900;bottom:var(--rb);left:calc(50% + 14px)}
+ .rat .sk{left:var(--lm);top:var(--tm);width:var(--wm);height:var(--hm)}
+ .rat .sk-c,.rat .sk-d{display:none}
  .habit .pg,.habit .pd{left:var(--lm);top:var(--tm);width:var(--wm);height:var(--hm)}
  .habit{aspect-ratio:880/1905;width:max(105cqw,48.500cqh)}
  .tapis{display:block;position:absolute;left:18%;right:18%;bottom:0;height:20%;background:linear-gradient(rgba(255,255,255,.95),rgba(190,220,255,.25));clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);opacity:0}
